@@ -6,7 +6,7 @@
 
 #define SPR_W 14
 #define SPR_H 7
-#define SPR_KINDS 5     // sprite variants, see sprite.c
+#define SPR_KINDS 6     // sprite variants, see sprite.c
 
 typedef struct { Col body, tail, fin; } FishPalette;
 
