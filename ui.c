@@ -133,7 +133,7 @@ static void overlays(const World *w, float alpha, float fps, const Theme *th) {
     }
 
     // HUD (layer 2): keys on the left, status on the right (dropped if it does not fit)
-    char keys[96], stat[128];
+    char keys[107], stat[128];
     const char *clock = clock_get();
     if (sh)
         snprintf(keys, sizeof keys, " F12 / Ctrl-] скрыть | Shift-PgUp, калёс: история | exit: съёб ");
