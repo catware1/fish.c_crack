@@ -8,7 +8,7 @@ _Static_assert(sizeof(Theme) % sizeof(float) == 0, "Theme must contain floats on
 #define FADE_T 0.8f     // crossfade time, seconds
 
 static const struct { const char *name; Theme t; } THEMES[] = {
-    { "ocean", {
+    { "океан", {
         .water_top = {30, 130, 165}, .water_bot = {4, 16, 44}, .grad_pow = 0.7f, .horizon = 1.0f,
         .ray = {80, 100, 120}, .surface = {170, 230, 240},
         .sand = {150, 125, 85}, .grid_floor = {20, 30, 60}, .grid_line = {120, 210, 235}, .grid = 0,
@@ -20,7 +20,7 @@ static const struct { const char *name; Theme t; } THEMES[] = {
         .ui_sub = {128, 128, 255}, .ui_key = {255, 215, 110}, .ui_text = {215, 232, 245},
         .ui_dim = {200, 200, 200}, .ui_prompt = {150, 230, 255},
     }},
-    { "retrowave", {
+    { "ретро", {
         .water_top = {22, 4, 58}, .water_bot = {255, 48, 140}, .grad_pow = 2.2f, .horizon = 0.70f,
         .ray = {110, 40, 160}, .surface = {255, 113, 206},
         .sand = {120, 60, 110}, .grid_floor = {18, 3, 40}, .grid_line = {255, 64, 200}, .grid = 1,
@@ -32,7 +32,7 @@ static const struct { const char *name; Theme t; } THEMES[] = {
         .ui_sub = {1, 205, 254}, .ui_key = {255, 251, 150}, .ui_text = {225, 205, 255},
         .ui_dim = {185, 150, 230}, .ui_prompt = {1, 205, 254},
     }},
-    { "sunset", {
+    { "закат", {
         .water_top = {235, 120, 80}, .water_bot = {30, 8, 48}, .grad_pow = 0.8f, .horizon = 1.0f,
         .ray = {120, 80, 50}, .surface = {255, 225, 170},
         .sand = {175, 120, 90}, .grid_floor = {40, 12, 40}, .grid_line = {255, 170, 100}, .grid = 0,
@@ -44,7 +44,7 @@ static const struct { const char *name; Theme t; } THEMES[] = {
         .ui_sub = {255, 140, 170}, .ui_key = {255, 225, 140}, .ui_text = {255, 225, 205},
         .ui_dim = {225, 190, 175}, .ui_prompt = {255, 190, 130},
     }},
-    { "abyss", {
+    { "пропасть", {
         .water_top = {8, 40, 62}, .water_bot = {0, 3, 10}, .grad_pow = 0.6f, .horizon = 1.0f,
         .ray = {20, 60, 80}, .surface = {80, 160, 190},
         .sand = {40, 52, 58}, .grid_floor = {2, 10, 18}, .grid_line = {0, 200, 170}, .grid = 0,
@@ -56,7 +56,7 @@ static const struct { const char *name; Theme t; } THEMES[] = {
         .ui_sub = {60, 150, 255}, .ui_key = {0, 255, 200}, .ui_text = {170, 225, 225},
         .ui_dim = {120, 170, 170}, .ui_prompt = {0, 255, 200},
     }},
-    { "matrix", {
+    { "хацкер", {
         .water_top = {0, 38, 10}, .water_bot = {0, 5, 1}, .grad_pow = 0.7f, .horizon = 1.0f,
         .ray = {0, 90, 25}, .surface = {110, 255, 140},
         .sand = {0, 70, 18}, .grid_floor = {0, 10, 2}, .grid_line = {0, 255, 70}, .grid = 0,
