@@ -6,7 +6,7 @@
 #include "theme.h"
 #include "world.h"
 
-static const char *NAMES[] = {"Bob", "Karl", "Yuri", "Nemo", "Ruslan", "Sonya", "Chub", "Glub"};
+static const char *NAMES[] = {"вова балтика", "саня чекушка", "витя нефильтрованный", "паша опохмел", "толя самогон", "беслан крупица", "игорь настойка", "гоша закон"};
 #define NNAMES ((int)(sizeof NAMES / sizeof *NAMES))
 
 // first name that none of the living fish has
