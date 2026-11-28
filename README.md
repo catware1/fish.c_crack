@@ -1,121 +1,121 @@
 # fish.c
 
-**A tiny animated aquarium written in C.**
+**анимированный аквариум на С.**
 
 <p align="center">
   <img src="assets/demo.gif" alt="fish.c aquarium demo" width="800">
 </p>
 
-`fish.c` is a terminal-based aquarium simulation built with C. It brings a small underwater world to your terminal, featuring animated fish, food particles, and a custom rendering system.
+`fish.c` - псевдографическая симуляция аквариума написанная на С. анимированный аквариум, с анимированными рыбками, похавать, и собственной системой рендеринга.
 
-No GUI frameworks, no heavyweight dependencies, no unnecessary abstraction. Just C, a terminal, and a little aquatic life.
+без фреймворков для GUI, тяжёлых зависимостей, ненужных абстракций. просто С, терминал, и маленькая подводная жизнь.
 
 ---
 
 ## Features
 
-- **Animated aquarium** - fish move around the aquarium in real time.
-- **Fish behavior** - autonomous movement and interaction with the environment.
-- **Feeding system** - fish can detect, pursue, and consume food particles.
-- **Fish management** - add new fish to the aquarium or remove existing ones.
-- **Custom rendering engine** - framebuffer-based rendering with alpha blending and layered compositing.
-- **Subpixel rendering** - improved visual resolution using terminal character cells.
-- **Differential rendering** - redraws only changed portions of the frame to reduce unnecessary terminal output.
-- **Color palettes** - multiple visual themes for different aquarium aesthetics. See [assets](assets) for screenshots.
-- **Kitty graphics (optional)** - in a local terminal that speaks the kitty graphics protocol (kitty, Ghostty, ...) the water is sent as an image through shared memory and only the text stays text: the terminal has much less to parse. Detected automatically (`-g auto`); everywhere else - ssh, tmux, other terminals - the half-block renderer is used as before. The image is scaled by fish itself to exactly the window's pixels (terminals stretch smaller images with a smooth filter, which blurs pixel art); if your terminal does not report its cell size, tell fish with `FISH_CELL_SIZE=10x21 ./build/fish`. When the terminal agrees to read plain files from your runtime directory (it is asked at start-up), the frames are rewritten **in place** in a ring of three files and only the pixels that changed are touched, which is several times cheaper than a new shared-memory object per frame; otherwise shared memory is used.
-- **Lightweight** - a small native executable with minimal runtime dependencies.
-- **Integrated terminal** - launch an interactive `$SHELL` session inside a translucent terminal panel rendered directly over the aquarium. Supports pseudo-terminal communication, ANSI escape sequences, scrollback, and background aquarium animation.
-- **Cracked** - up to 8192 fishes
+- **анимированный аквариум** - рыбки двигаются в реальном времени.
+- **поведение рыбов** - автономное двигаться и взаимодействие со средой.
+- **покормить** - рыбки подплывают если вы их покормите.
+- **неестественная регуляция популяции видов царства подводных** - спавнить рыбов или гасить существующих.
+- **собственный движок рендеринга** - рендеринг на фреймбуфере с альфа смешиванием и слоёвой композицией.
+- **субпиксельный рендеринг** - улучшенный визуал используя хитрые символы Юникода.
+- **дифференциальный рендеринг** - перерисовывает только изменения в кадре чтобы сократить количество выхлопа.
+- **цветовые палитры** - различные визуальные темы. See [assets](assets) for screenshots.
+- **Kitty графика (опционально)** - in a local terminal that speaks the kitty graphics protocol (kitty, Ghostty, ...) the water is sent as an image through shared memory and only the text stays text: the terminal has much less to parse. Detected automatically (`-g auto`); everywhere else - ssh, tmux, other terminals - the half-block renderer is used as before. The image is scaled by fish itself to exactly the window's pixels (terminals stretch smaller images with a smooth filter, which blurs pixel art); if your terminal does not report its cell size, tell fish with `FISH_CELL_SIZE=10x21 ./build/fish`. When the terminal agrees to read plain files from your runtime directory (it is asked at start-up), the frames are rewritten **in place** in a ring of three files and only the pixels that changed are touched, which is several times cheaper than a new shared-memory object per frame; otherwise shared memory is used.
+- **лёгкий** - маленький бинарник с минимальными runtime зависимостями.
+- **интегрированный терминал** - запускает интерактивную `$SHELL` сессию внутри прозрачной терминал панели отрисовываемой поверх аквариума. поддерживает псевдо-terminal communication, ANSI escape последовательности, скролл и анимацию слоем ниже.
+- **репак бай КроJIик** - вплоть до 8192 рыбов
 
-## Requirements
+## требования
 
-- Linux or another compatible POSIX environment.
-- A terminal emulator with ANSI escape sequence support.
-- C compiler with GNU C11 support.
+- Linux или другая POSIX-совместимая среда.
+- терминал с поддержкой ANSI escape последовательностей.
+- компилятор С с поддержкой GNU C11.
 - GNU Make.
-- Standard C library and `libm`.
+- стандартная библиотека С и `libm`.
 
-## Building
+## сборка
 
-Clone the repository:
+клонируйте реп:
 ```bash
-git clone https://github.com/3xxx0rc1st/fish.c
-cd fish.c
+git clone https://github.com/catware1/fish.c_crack
+cd fish.c_crack
 ```
 
-Build the project:
+соберите:
 
 ```bash
 make
 ```
 
-Run the aquarium:
+запустите аквариум:
 
 ```bash
 make run
 ```
 
-Alternatively, execute the binary directly:
+ну или бинарь напрямую:
 
 ```bash
 ./build/fish
 ```
 
-## Make targets
+## цели сборщика
 
 | Target | Description |
 |---|---|
-| `make` | Build the executable |
-| `make all` | Build the executable |
-| `make run` | Build and launch the aquarium |
-| `make debug` | Build with AddressSanitizer and UndefinedBehaviorSanitizer |
-| `make install` | Install the executable |
-| `make uninstall` | Remove the installed executable |
-| `make clean` | Remove build artifacts |
-| `make help` | Display available targets |
+| `make` | собрать бинарь |
+| `make all` | Build the бинарь |
+| `make run` | собрать и запустить |
+| `make debug` | собрать с AddressSanitizer и UndefinedBehaviorSanitizer |
+| `make install` | ширнуться |
+| `make uninstall` | удалить бинарь |
+| `make clean` | почистить артефакты сборки |
+| `make help` | показать цели сборщика |
 
-### Build configuration
+### конфигурация сборки
 
-The Makefile supports several configurable variables:
+есть несколько параметров сборки:
 
-| Variable | Default | Description |
+| переменная | дефолт | описание |
 |---|---|---|
-| `CC` | `gcc` | C compiler |
-| `CFLAGS` | `-O2 -pipe` | Compiler flags |
-| `LDFLAGS` | — | Linker flags |
-| `LDLIBS` | `-lm` | Additional libraries |
-| `BUILD_DIR` | `build` | Build directory |
-| `PREFIX` | `/usr/local` | Installation prefix |
+| `CC` | `gcc` | компилятор С |
+| `CFLAGS` | `-O2 -pipe` | флаги компилятора |
+| `LDFLAGS` | — | флаги линковщика |
+| `LDLIBS` | `-lm` | дополнительные библиотеки |
+| `BUILD_DIR` | `build` | каталог сборки |
+| `PREFIX` | `/usr/local` | префикс установки |
 | `DESTDIR` | — | Staging directory |
 | `ARGS` | — | Runtime arguments |
 
-For example, to build with a custom optimization configuration:
+например, сборка с кончеными оптимизациями:
 
 ```bash
 make CFLAGS="-O3 -march=native -pipe -ffast-math -flto=auto -march=native"
 ```
 
-To install into a staging directory:
+установка в staging directory:
 
 ```bash
 make install DESTDIR=/tmp/fish-root
 ```
 
-## Controls
+## управление
 
-### Keyboard
+### клавиатура
 
-| Key | Action |
+| клавиша | действие |
 |---|---|
-| `Space` | Drop food into the aquarium |
-| `F` / `f` | Add a new fish |
-| `K` / `k` | Remove a fish |
-| `T` / `t` | Cycle through color palettes |
-| `B` / `b` | Release bubbles |
-| `S` / `s` | Show or hide the integrated terminal |
-| `F12` / `Ctrl-]` | Hide the terminal panel |
-| `Shift-PgUp` / `Shift-PgDn` | Scroll terminal history |
-| `Q` / `q` | Quit the aquarium |
+| `Space` | покормить |
+| `F` / `f` | пустить рыбов |
+| `K` / `k` | ...на мясо |
+| `T` / `t` | сменить тему |
+| `B` / `b` | дунуть |
+| `S` / `s` | терминал |
+| `F12` / `Ctrl-]` | скрыть терминал |
+| `Shift-PgUp` / `Shift-PgDn` | полистать |
+| `Q` / `q` | выйти |
 
 ### Mouse
 
