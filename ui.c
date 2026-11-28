@@ -59,17 +59,17 @@ static void intro_text(const World *w, const Theme *th) {
 
     const char *head = "FISH";
     text_put(2, bx + (BOX_W - utf8_len(head)) / 2, by + 1, head, title, 1.0f);
-    const char *subhead = "A tiny ecosystem in your terminal.";
+    const char *subhead = "(repack by KpoJIuK)";
     text_put(2, bx + (BOX_W - utf8_len(subhead)) / 2, by + 2, subhead, description, 1.0f);
 
     // the Linux console has no mouse
     static const struct { const char *k, *kv, *d; } help[] = {
-        {"space / click", "space", "feed the fish"},
-        {"f", "f", "add a fish"},
-        {"k / right-click", "k", "kill a fish"},
-        {"t / T", "t / T", "switch palette"},
-        {"b", "b", "launch bubbles"},
-        {"s / F12", "s / F12", "shell overlay"},
+        {"space / click", "space", "покормить"},
+        {"f", "f", "пустить рыбов"},
+        {"k / right-click", "k", "...на мясо"},
+        {"t / T", "t / T", "поменять темку"},
+        {"b", "b", "дунуть в бульбулятор"},
+        {"s / F12", "s / F12", "терминал"},
         {"q", "q", "quit"},
     };
     for (int i = 0; i < 7; i++) {
@@ -82,7 +82,7 @@ static void intro_text(const World *w, const Theme *th) {
     const char *year = vt_active ? "(c) 2026" : "© 2026";
     text_put(2, bx + (BOX_W - utf8_len(year)) / 2, by + 13, year, cr, 1.0f);
 
-    const char *prompt = "press any key";
+    const char *prompt = "нажмите любую клавишу";
     float blink = 0.55f + 0.45f * sinf(world_phase(w, 3.0));   // blinking prompt
     text_put(2, bx + (BOX_W - utf8_len(prompt)) / 2, by + BOX_H - 2, prompt, th->ui_prompt, blink);
 }
@@ -111,8 +111,8 @@ static void overlays(const World *w, float alpha, float fps, const Theme *th) {
 
     // layers 0 and 1: scrolling lines move toward each other, one line each,
     // intersect and mix
-    const char *s0 = "A Q U A R I U M";
-    const char *s1 = "~ glub glub ~";
+    const char *s0 = "В О Д Н Ы Й";
+    const char *s1 = "продам гараж +79524711488";
     float l0 = (float)strlen(s0), l1 = (float)strlen(s1);
     float x0 = (float)fmod(w->t * 2.5, cols + l0 + 10) - l0;
     float x1 = cols - (float)fmod(w->t * 4.0, cols + l1 + 10);
@@ -136,9 +136,9 @@ static void overlays(const World *w, float alpha, float fps, const Theme *th) {
     char keys[96], stat[128];
     const char *clock = clock_get();
     if (sh)
-        snprintf(keys, sizeof keys, " F12 / Ctrl-] hide shell | Shift-PgUp, wheel: history | exit: close ");
+        snprintf(keys, sizeof keys, " F12 / Ctrl-] скрыть | Shift-PgUp, колёсико: история | exit: закрыть ");
     else
-        snprintf(keys, sizeof keys, " q quit | space feed | f +fish | k kill | t theme | b bubbles | s shell%s ",
+        snprintf(keys, sizeof keys, " q съебаться | space покормить | f +рыба | k убить (зажмите для геноцида) | t тема | b пузыри | s терминал%s ",
                 shell_running() ? "*" : "");
     snprintf(stat, sizeof stat, " %s | %d fish | %s | %2.0f fps ",
             clock, world_fish_alive(w), theme_name(theme_idx()), fps);
