@@ -1,16 +1,17 @@
 // entity - fish, bubbles, food, seaweed
+// but with crazy limitations
 #ifndef ENTITY_H
 #define ENTITY_H
 
 #include "sprite.h"
 #include "util.h"
 
-#define MAX_FISH 8                  // alive at once
-#define FISH_SLOTS (MAX_FISH * 2)   // + those that are still dying
+#define MAX_FISH 8192               // ебанём побольше
+#define FISH_SLOTS (MAX_FISH * 2)   // + those that are still dying (и того 16384)
 #define FISH_DIE_T 2.6f             // death animation, seconds
-#define MAX_BUB 192
-#define MAX_FOOD 24
-#define MAX_WEED 18
+#define MAX_BUB 1024                // анимация пены
+#define MAX_FOOD 2048               // массанабор mode
+#define MAX_WEED 1800               // для дующих
 #define POP_T 0.18f
 
 typedef struct World World;
