@@ -136,9 +136,9 @@ static void overlays(const World *w, float alpha, float fps, const Theme *th) {
     char keys[96], stat[128];
     const char *clock = clock_get();
     if (sh)
-        snprintf(keys, sizeof keys, " F12 / Ctrl-] скрыть | Shift-PgUp, колёсико: история | exit: закрыть ");
+        snprintf(keys, sizeof keys, " F12 / Ctrl-] скрыть | Shift-PgUp, калёс: история | exit: съёб ");
     else
-        snprintf(keys, sizeof keys, " q quit | space кормить | f +рыба | k ёбнуть | t тема | b пузыри | s терминал%s ",
+        snprintf(keys, sizeof keys, " q съёб | space ням | f +рыба | k ёбнуть | t тема | b буль | s терминал%s ",
                 shell_running() ? "*" : "");
     snprintf(stat, sizeof stat, " %s | %d fish | %s | %2.0f fps ",
             clock, world_fish_alive(w), theme_name(theme_idx()), fps);
