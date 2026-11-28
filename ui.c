@@ -12,7 +12,7 @@
 #include "vt.h"
 
 // start screen
-#define BOX_W 38
+#define BOX_W 40
 #define BOX_H 17
 
 static void intro_geom(int *bx, int *by) {
