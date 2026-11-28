@@ -45,7 +45,16 @@ static const char SPRITES[SPR_KINDS][SPR_H][SPR_W + 1] = {   // rows: >= SPR_W+2
         ".BBBBBBBBB..T.",
         "........DD....",
     },
-    {   // 4: striped - classic shape with two dark bars
+    {   // 4: penis - such a thick thing and balls 
+        "..............",
+        "...........BBT",
+        ".BBBBBBBBBBBTT",
+        "BBEWBBBBBBBBB.",
+        ".BBBBBBBBBBBTT",
+        "...........BBT",
+        "..............",
+    },
+    {   // 5: striped - classic shape with two dark bars
         "...DDDD.......",
         "..BBBDBBD...T.",
         ".BBWBDBBDB.TT.",
